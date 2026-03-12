@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gatsby Barber & Gentleman's Club</title>
+    <style>
+        /* 
+        RENK PALETİ - 60-30-10 KURALI
+        %60 Ana Renk (Zeminler): Derin Safir Lacivert (#0F172A) - Gözü yormaz, derinlik hissi verir.
+        %30 İkincil Renk (Kartlar, Metin Bacakları): Sedef/Fildişi Beyazı (#F8FAFC) - Laciverti dengeler, okuma rahatlığı sağlar.
+        %10 Vurgu Rengi (Butonlar, İkonlar, Önemli Sınırlar): Fırçalanmış Bakır/Bronz (#C27A4E) - Siyaha/altına göre daha lüks, organik ve az kullanılan bir vurgudur.
+        */
+
+        @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap');
+
+        :root {
+            --primary-60: #0F172A; /* Deep Sapphire / Slate */
+            --primary-hover: #1E293B;
+            --secondary-30: #F8FAFC; /* Pearl White / Ivory */
+            --secondary-text: #64748B; /* Soft Gray for secondary text */
+            --accent-10: #C27A4E; /* Brushed Copper */
+            --accent-hover: #B0693D;
+            
+            --radius-lg: 24px;
+            --radius-sm: 12px;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--secondary-30);
+            color: var(--primary-60);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* UYGULAMA ÇERÇEVESİ (Mobil Uyumlu Görünüm) */
+        .app-container {
+            width: 100%;
+            max-width: 480px; /* Mobil uygulama çerçevesi simülasyonu */
+            background-color: var(--secondary-30);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 40px rgba(15, 23, 42, 0.08); /* Hafif gölge */
+        }
+
+        /* HEADER */
+        header {
+            padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--secondary-30);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-10);
+            padding: 2px;
+        }
+
+        .greeting p {
+            font-size: 0.85rem;
+            color: var(--secondary-text);
+            margin-bottom: 2px;
+        }
+
+        .greeting h1 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-60);
+        }
+
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            border: 1px solid rgba(15, 23, 42, 0.05);
+            color: var(--primary-60);
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-10);
+            color: var(--accent-10);
+        }
+
+        /* ANA KART (%60 Kuralı - Büyük Vurgu) */
+        .hero-banner {
+            margin: 0 1.5rem 2rem 1.5rem;
+            background-color: var(--primary-60);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 200px;
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.2);
+        }
+
+        /* Hafif dekoratif doku */
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--accent-10) 0%, transparent 60%);
+            opacity: 0.15;
+            transform: translate(30%, -30%);
+            border-radius: 50%;
+        }
+
+        .hero-tag {
+            background-color: rgba(248, 250, 252, 0.1);
+            color: var(--secondary-30);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            width: max-content;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(248, 250, 252, 0.05);
+        }
+
+        .hero-title {
+            color: var(--secondary-30);
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.75rem;
+            line-height: 1.2;
+            margin-top: 1rem;
+            font-weight: 400;
+        }
+
+        .hero-title i {
+            color: var(--accent-10);
+            font-style: italic;
+        }
+
+        .hero-button {
+            margin-top: 1.5rem;
+            background-color: var(--accent-10);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: var(--radius-sm);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .hero-button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* KATEGORİLER (İşlevsellik) */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-60);
+        }
+
+        .see-all {
+            font-size: 0.85rem;
+            color: var(--accent-10);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .see-all:hover {
+            color: var(--primary-60);
+        }
+
+        .services-scroll {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 0 1.5rem 2rem 1.5rem;
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        .services-scroll::-webkit-scrollbar {
+            display: none; /* Safari/Chrome */
+        }
+
+        .service-card {
+            min-width: 140px;
+            background-color: white;
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            cursor: pointer;
+            border: 1px solid rgba(15, 23, 42, 0.05);
+            transition: var(--transition);
+            /* Özgünlük: Yumuşak iç gölge efekti */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), inset 0 -2px 0 0 rgba(194, 122, 78, 0);
+        }
+
+        .service-card:hover, .service-card.active {
+            border-color: transparent;
+            box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.08), inset 0 -3px 0 0 var(--accent-10);
+            transform: translateY(-4px);
+        }
+
+        .service-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            background-color: var(--secondary-30);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-60);
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon-wrapper, .service-card.active .service-icon-wrapper {
+            background-color: var(--primary-60);
+            color: var(--accent-10);
+        }
+
+        .service-info h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-60);
+            margin-bottom: 4px;
+        }
+
+        .service-info p {
+            font-size: 0.8rem;
+            color: var(--secondary-text);
+        }
+
+        /* UZMANLAR LİSTESİ (İşlevsellik) */
+        .barbers-list {
+            padding: 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding-bottom: 100px; /* Alttaki bar için boşluk */
+        }
+
+        .barber-item {
+            background-color: white;
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(15, 23, 42, 0.05);
+            transition: var(--transition);
+        }
+
+        .barber-item:hover {
+            border-color: var(--accent-10);
+        }
+
+        .barber-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .barber-img {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+        }
+
+        .barber-details h4 {
+            font-size: 1rem;
+            color: var(--primary-60);
+            margin-bottom: 2px;
+        }
+
+        .barber-details p {
+            font-size: 0.8rem;
+            color: var(--secondary-text);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .book-mini-btn {
+            background-color: transparent;
+            color: var(--primary-60);
+            border: 1px solid var(--primary-60);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .barber-item:hover .book-mini-btn {
+            background-color: var(--primary-60);
+            color: var(--secondary-30);
+            border-color: transparent;
+        }
+
+        /* ALT NAVİGASYON (Mobil UX / İşlevsellik) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 1rem 1.5rem 2rem 1.5rem; /* iPhone Home Indicator için alt boşluk */
+            border-top: 1px solid rgba(15, 23, 42, 0.05);
+            border-radius: 24px 24px 0 0;
+            box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.02);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--secondary-text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .nav-item.active {
+            color: var(--accent-10);
+        }
+
+        .nav-item span {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* Basit İkonlar (SVG Stand-in) */
+        svg {
+            width: 24px;
+            height: 24px;
+            stroke-width: 2;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .service-icon-wrapper svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .star-icon {
+            width: 12px;
+            height: 12px;
+            fill: #EAB308;
+            stroke: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Başlık Bölümü -->
+        <header>
+            <div class="user-info">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Kullanıcı" class="avatar">
+                <div class="greeting">
+                    <p>İyi Günler,</p>
+                    <h1>Berke.</h1>
+                </div>
+            </div>
+            <button class="icon-btn">
+                <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            </button>
+        </header>
+
+        <!-- %60 Temel Odak: Ana İşlem Kartı -->
+        <div class="hero-banner">
+            <div>
+                <span class="hero-tag">GATSBY ÖZEL</span>
+                <h2 class="hero-title">Centilmenler için<br><i>Kusursuz</i> Kesim</h2>
+            </div>
+            <button class="hero-button">
+                Hemen Randevu Al
+                <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+        </div>
+
+        <!-- İşlevsellik Odaklı Hizmetler -->
+        <div class="section-header">
+            <h3 class="section-title">Hizmetlerimiz</h3>
+            <a href="#" class="see-all">Tümü</a>
+        </div>
+
+        <div class="services-scroll">
+            <div class="service-card active">
+                <div class="service-icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </div>
+                <div class="service-info">
+                    <h3>Saç Kesimi</h3>
+                    <p>45 Dk • 400₺</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </div>
+                <div class="service-info">
+                    <h3>Sakal Tıraşı</h3>
+                    <p>30 Dk • 250₺</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon-wrapper">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </div>
+                <div class="service-info">
+                    <h3>Cilt Bakımı</h3>
+                    <p>60 Dk • 600₺</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Personel Seçimi (Ek İşlevsellik) -->
+        <div class="section-header">
+            <h3 class="section-title">Uzman Kadromuz</h3>
+            <a href="#" class="see-all">Tümü</a>
+        </div>
+
+        <div class="barbers-list">
+            <div class="barber-item">
+                <div class="barber-profile">
+                    <img src="https://images.unsplash.com/photo-1618077360395-f3068be8e001?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Kemal" class="barber-img">
+                    <div class="barber-details">
+                        <h4>Kemal Usta</h4>
+                        <p>
+                            <svg class="star-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            4.9 (124 Yorum)
+                        </p>
+                    </div>
+                </div>
+                <button class="book-mini-btn">
+                    <svg viewBox="0 0 24 24" style="width: 20px; height:20px"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+            </div>
+
+            <div class="barber-item">
+                <div class="barber-profile">
+                    <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Emre" class="barber-img">
+                    <div class="barber-details">
+                        <h4>Emre Bey</h4>
+                        <p>
+                            <svg class="star-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            4.7 (89 Yorum)
+                        </p>
+                    </div>
+                </div>
+                <button class="book-mini-btn">
+                    <svg viewBox="0 0 24 24" style="width: 20px; height:20px"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Alt Navigasyon (Bottom Tab Bar - Uygulama Hissi) -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active">
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Ana Sayfa</span>
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <span>Randevular</span>
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Mesajlar</span>
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Profil</span>
+            </a>
+        </nav>
+
+    </div>
+
+</body>
+</html>
